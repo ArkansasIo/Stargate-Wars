@@ -2,34 +2,189 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071526">
-<title>Stargate Wars</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111e">
+<meta name="description" content="Stargate Wars — a browser-based galactic strategy command center.">
+<title>Stargate Wars | Galactic Command</title>
 <style>
-:root{color-scheme:dark;--bg:#071526;--panel:#10283c;--gold:#e3bd67;--muted:#a9bdcb}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#1b4960 0,#071526 58%);color:#edf5f7;font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center;padding:24px}
-main{width:min(760px,100%);border:1px solid #416176;background:#0b1c2ddd;box-shadow:0 24px 80px #0008;padding:clamp(24px,6vw,56px);text-align:center}
-.kicker{letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-size:.78rem}h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.02;margin:.5rem 0 1rem;text-transform:uppercase;letter-spacing:.06em}
-p{color:var(--muted);max-width:58ch;margin:1rem auto}.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px 0}
-.notice{background:var(--panel);border:1px solid #29485d;padding:18px;text-align:left;margin-top:24px}.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}a{color:#071526;background:var(--gold);padding:11px 18px;text-decoration:none;font-weight:700}a.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-small{color:#7893a5}
+:root{color-scheme:dark;--bg:#07111e;--panel:#0d1d2d;--panel2:#12283a;--line:#24445b;--cyan:#6de4ed;--gold:#e7bd70;--muted:#91aabd;--text:#e8f3f8;--green:#83d7a4;--red:#ff8585;--shadow:0 18px 48px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#1c4960 0,transparent 45%),linear-gradient(145deg,#07111e,#091a2b 55%,#06101b);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid #31536a;background:#07111eea;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.brandmark{width:38px;height:38px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);box-shadow:0 0 18px #6de4ed55;font-size:19px}
+.topright{display:flex;align-items:center;gap:12px}.turnpill,.status{border:1px solid var(--line);background:#0d2030;padding:7px 11px;border-radius:4px;color:var(--muted);font-size:12px}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 8px var(--green)}
+.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:228px minmax(0,1fr);min-height:calc(100vh - 68px)}
+.sidebar{padding:22px 14px;border-right:1px solid #203b50;background:#081625aa}.side-label{font-size:10px;letter-spacing:.2em;color:#6e91a8;text-transform:uppercase;padding:12px 12px 8px}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:transparent;color:#a9c0ce;text-align:left;padding:10px 12px;border-radius:4px;display:flex;align-items:center;gap:12px;transition:.18s}.nav button:hover{background:#122b3d;color:white}.nav button.active{background:linear-gradient(90deg,#16465a,#10293a);border-color:#32647a;color:#fff;box-shadow:inset 3px 0 var(--cyan)}.nav-icon{width:20px;text-align:center;color:var(--cyan);font-size:17px}.sidebar-note{margin:26px 7px 0;padding:13px;border:1px solid #29475b;background:#0c2030;color:var(--muted);font-size:12px}.sidebar-note strong{color:var(--gold);display:block;margin-bottom:5px}
+main{padding:28px clamp(16px,3vw,40px) 60px;min-width:0}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:800}.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}.pagehead h1{font-size:clamp(26px,3vw,38px);letter-spacing:.02em;margin:5px 0 0;line-height:1.1}.pagehead p{margin:8px 0 0;color:var(--muted);max-width:650px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #376078;background:#10283a;color:var(--text);padding:9px 13px;border-radius:3px;font-weight:700;font-size:12px}.btn:hover{border-color:var(--cyan);background:#15384b}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#07141f}.btn.gold{border-color:#927442;color:var(--gold)}.btn.danger{border-color:#8d4c53;color:#ff9b9b}
+.resources{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}.resource{border:1px solid var(--line);background:linear-gradient(135deg,#10283a,#0a1a29);padding:13px 15px;position:relative;overflow:hidden}.resource:after{content:"";position:absolute;width:65px;height:65px;border:1px solid #6de4ed22;border-radius:50%;right:-22px;top:-22px}.res-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.res-value{font-size:23px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}.res-rate{font-size:11px;color:var(--green)}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,#102538ed,#0a1b2aee);box-shadow:var(--shadow);min-width:0}.panel-head{padding:14px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2,.panel-head h3{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase}.panel-body{padding:17px}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:15px}.hero{min-height:270px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 68% 50%,#1e7181 0,#174056 12%,#10283b 33%,#091827 68%)}.hero:before{content:"";position:absolute;width:210px;height:210px;border:9px solid #7fdbe6;border-radius:50%;right:13%;top:25px;box-shadow:0 0 0 9px #8bd8e533,0 0 45px #64d8e688,inset 0 0 28px #65d8e655}.hero:after{content:"";position:absolute;width:150px;height:150px;border:2px dashed #d5faffaa;border-radius:50%;right:calc(13% + 21px);top:55px;transform:rotate(18deg)}.hero-copy{position:relative;z-index:2;padding:30px;max-width:60%}.hero h2{font-size:clamp(22px,3vw,34px);line-height:1.12;margin:9px 0}.hero p{color:#b5cbd6;font-size:13px;max-width:430px}.hero .btn{margin-top:8px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mini-stat{padding:12px;background:#0b1b29;border:1px solid #203e53}.mini-stat span{display:block;color:var(--muted);font-size:11px}.mini-stat strong{font-size:21px}
+.activity{display:grid;gap:0}.event{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #1d394c;font-size:12px;color:#b8cbd6}.event:last-child{border:0}.event b{color:var(--cyan);font-weight:700;white-space:nowrap}
+.content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:15px}
+.section{display:none}.section.active{display:block;animation:fade .22s ease}@keyframes fade{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);background:#0b1d2c;padding:15px}.card h3{margin:0 0 5px;font-size:15px}.card p{color:var(--muted);font-size:12px;margin:5px 0 12px}.card .btn{margin-top:7px}.tag{display:inline-block;border:1px solid #386277;color:var(--cyan);font-size:10px;padding:3px 6px;text-transform:uppercase;letter-spacing:.08em}
+.progress{height:7px;background:#1c3446;margin:10px 0;border-radius:10px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#43a9bc,var(--cyan));width:40%}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#7898ad;font-size:10px;text-transform:uppercase;letter-spacing:.1em}th,td{padding:12px 10px;border-bottom:1px solid #1e394d;white-space:nowrap}td{color:#c5d5de}td strong{color:#fff}.good{color:var(--green)}.warn{color:var(--gold)}
+.galaxy{height:340px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#173b53,#081625 70%);border:1px solid var(--line)}.galaxy:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 100%),radial-gradient(2px 2px at 70% 24%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 34% 77%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 84% 81%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 55% 55%,#fff 50%,transparent 100%);background-size:180px 140px}.system{position:absolute;border:1px solid #68d7e8;border-radius:50%;width:12px;height:12px;background:#8af5ff;box-shadow:0 0 14px #65ddeb;cursor:pointer}.system:after{content:attr(data-name);position:absolute;left:16px;top:-8px;color:#d7eef5;font-size:11px;white-space:nowrap}.system.home{width:18px;height:18px;background:var(--gold);border-color:var(--gold);box-shadow:0 0 20px #e7bd70}.system.locked{background:#5d6e7b;border-color:#8296a4;box-shadow:none}
+.gate-ring{width:150px;height:150px;border:8px solid #8cabb9;border-radius:50%;margin:8px auto 20px;box-shadow:0 0 0 5px #2b5368,0 0 30px #58c9df66,inset 0 0 25px #58c9df33;display:grid;place-items:center;position:relative}.gate-ring:before{content:"";width:112px;height:112px;border:2px dashed #b9e5ea;border-radius:50%}.gate-ring:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);top:-7px;left:65px;box-shadow:0 0 12px var(--gold)}
+.notice{border-left:3px solid var(--gold);background:#2a2519;padding:12px 14px;color:#d5c49e;font-size:12px;margin-top:14px}
+.toast{position:fixed;right:18px;bottom:18px;background:#123247;border:1px solid var(--cyan);padding:12px 16px;box-shadow:var(--shadow);z-index:50;max-width:min(360px,90vw);display:none}.toast.show{display:block;animation:fade .2s}
+footer{margin-top:30px;color:#69869a;font-size:11px;text-align:center}
+@media(max-width:1000px){.resources{grid-template-columns:repeat(3,1fr)}.dashboard-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.sidebar{position:sticky;top:68px;z-index:15;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.side-label,.sidebar-note{display:none}.nav{display:flex;min-width:max-content}.nav button{padding:9px 11px;font-size:12px}.nav-icon{display:none}main{padding:20px 13px 42px}.topbar{padding:0 13px}.brand{font-size:12px}.topright .status{display:none}.pagehead{align-items:flex-start;flex-direction:column}.resources{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.hero-copy{max-width:78%;padding:22px}.hero:before{right:-28px;opacity:.65}.hero:after{right:-7px;opacity:.65}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}.res-value{font-size:20px}.turnpill{font-size:10px}.hero-copy{max-width:100%}.hero:before,.hero:after{opacity:.18}}
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">✧</span><span>Stargate <span style="color:var(--cyan)">Wars</span></span></div>
+  <div class="topright"><span class="status">LOCAL COMMAND LINK</span><span class="turnpill" id="turnLabel">TURN 01 · CYCLE 1</span></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-label">Command systems</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-page="command"><span class="nav-icon">⌂</span>Command Center</button>
+    <button data-page="economy"><span class="nav-icon">◈</span>Economy</button>
+    <button data-page="research"><span class="nav-icon">⌬</span>Research</button>
+    <button data-page="military"><span class="nav-icon">✥</span>Military</button>
+    <button data-page="fleets"><span class="nav-icon">➤</span>Fleets</button>
+    <button data-page="galaxy"><span class="nav-icon">✧</span>Galaxy Map</button>
+    <button data-page="stargates"><span class="nav-icon">◎</span>Stargate Network</button>
+    <button data-page="intelligence"><span class="nav-icon">⌕</span>Intelligence</button>
+    <button data-page="alliance"><span class="nav-icon">♧</span>Alliance</button>
+    <button data-page="rankings"><span class="nav-icon">♜</span>Rankings</button>
+  </nav>
+  <div class="sidebar-note"><strong>SIMULATION MODE</strong>This Pages edition stores progress in this browser. It is not connected to the original PHP multiplayer server.</div>
+</aside>
 <main>
-<div class="kicker">A Stargate-inspired browser strategy project</div>
-<h1>Stargate<br>Wars</h1>
-<div class="rule"></div>
-<p>Build your empire, explore the galaxy, and take part in a universe-spanning strategy experience.</p>
-<section class="notice">
-<strong>Project status</strong>
-<p>This Pages site is the static web entry point for the project. The original game engine uses PHP and SQL. GitHub Pages serves static files only, so the original PHP game cannot run here. A PHP-capable host and a configured SQL database are required for the full game.</p>
+<section class="section active" id="page-command">
+  <div class="pagehead"><div><div class="eyebrow">Stellar command · Milky Way sector</div><h1>Command Center</h1><p>Oversee your empire, manage resources and coordinate expansion across the galaxy.</p></div><div class="actions"><button class="btn gold" id="saveBtn">Save Game</button><button class="btn" id="nextTurnBtn">Advance Turn ↗</button></div></div>
+  <div class="resources" id="resources"></div>
+  <div class="dashboard-grid">
+    <div class="panel hero"><div class="hero-copy"><div class="eyebrow">Deep space operations</div><h2>The galaxy is<br>within your reach.</h2><p>Establish footholds, unlock ancient technology and command the fleets that will shape the future of the galaxy.</p><button class="btn primary" data-go="galaxy">Open galaxy map →</button></div></div>
+    <div class="panel"><div class="panel-head"><h2>Empire overview</h2><span class="tag">ACTIVE</span></div><div class="panel-body"><div class="statgrid">
+      <div class="mini-stat"><span>Controlled systems</span><strong id="systemsStat">1</strong></div><div class="mini-stat"><span>Fleet strength</span><strong id="fleetStat">120</strong></div>
+      <div class="mini-stat"><span>Research level</span><strong id="researchStat">1</strong></div><div class="mini-stat"><span>Empire score</span><strong id="scoreStat">500</strong></div>
+    </div></div></div>
+  </div>
+  <div class="content-grid">
+    <div class="panel"><div class="panel-head"><h2>Command log</h2><span class="tag">LIVE FEED</span></div><div class="panel-body activity" id="activityLog"></div></div>
+    <div class="panel"><div class="panel-head"><h2>Strategic directives</h2></div><div class="panel-body activity">
+      <div class="event"><b>01 / ECONOMY</b><span>Maintain resource production and expand mining operations.</span></div>
+      <div class="event"><b>02 / SCIENCE</b><span>Research advanced propulsion to reach distant systems.</span></div>
+      <div class="event"><b>03 / DEFENSE</b><span>Build ships and protect your home system.</span></div>
+      <div class="event"><b>04 / EXPLORATION</b><span>Survey nearby worlds and secure new Stargate connections.</span></div>
+    </div></div>
+  </div>
 </section>
-<div class="links">
-<a href="https://github.com/ArkansasIo/Stargate-Wars">View source on GitHub</a>
-<a class="secondary" href="https://github.com/ArkansasIo/Stargate-Wars/issues">Report an issue</a>
-</div>
-<p><small>Stargate Wars · Open-source project</small></p>
+<section class="section" id="page-economy">
+  <div class="pagehead"><div><div class="eyebrow">Empire management</div><h1>Economy</h1><p>Manage the industrial base that powers your galactic expansion.</p></div><button class="btn primary" id="collectBtn">Collect production</button></div>
+  <div class="resources" id="resourcesEconomy"></div>
+  <div class="cards">
+    <article class="card"><span class="tag">MINING</span><h3>Naquadah extraction</h3><p>Increase the flow of rare naquadah used in advanced construction.</p><strong id="mineLevel">Level 1</strong><div class="progress"><i id="mineProgress"></i></div><button class="btn" id="upgradeMine">Upgrade · 120 minerals</button></article>
+    <article class="card"><span class="tag">INDUSTRY</span><h3>Industrial complex</h3><p>Expand fabrication capacity and improve material output.</p><strong id="industryLevel">Level 1</strong><div class="progress"><i id="industryProgress"></i></div><button class="btn" id="upgradeIndustry">Upgrade · 150 minerals</button></article>
+    <article class="card"><span class="tag">ENERGY</span><h3>Power generators</h3><p>Provide the energy required by ships, research and gate operations.</p><strong id="powerLevel">Level 1</strong><div class="progress"><i id="powerProgress"></i></div><button class="btn" id="upgradePower">Upgrade · 100 minerals</button></article>
+  </div>
+  <div class="notice">Production is simulated locally and collected when you choose. Your resource balance is saved in this browser.</div>
+</section>
+<section class="section" id="page-research">
+  <div class="pagehead"><div><div class="eyebrow">Scientific division</div><h1>Research</h1><p>Unlock technologies that improve your economy, fleets and exploration capabilities.</p></div><span class="tag">TECH TREE</span></div>
+  <div class="cards" id="researchCards"></div>
+</section>
+<section class="section" id="page-military">
+  <div class="pagehead"><div><div class="eyebrow">Defense command</div><h1>Military</h1><p>Recruit ground forces and strengthen your planetary defense network.</p></div></div>
+  <div class="cards">
+    <article class="card"><span class="tag">INFANTRY</span><h3>Expeditionary troops</h3><p>Versatile personnel for planetary security and exploration missions.</p><strong id="troopsCount">50 personnel</strong><button class="btn" id="recruitTroops">Recruit 25 · 80 alloys</button></article>
+    <article class="card"><span class="tag">DEFENSE</span><h3>Planetary shield grid</h3><p>Protect your colonies against orbital bombardment and hostile incursions.</p><strong id="shieldLevel">Level 1</strong><button class="btn" id="upgradeShield">Upgrade · 140 alloys</button></article>
+    <article class="card"><span class="tag">COMMAND</span><h3>Defense readiness</h3><p>Current defensive posture across all controlled systems.</p><strong class="good">Operational</strong><div class="progress"><i style="width:72%"></i></div></article>
+  </div>
+</section>
+<section class="section" id="page-fleets">
+  <div class="pagehead"><div><div class="eyebrow">Naval command</div><h1>Fleets</h1><p>Construct starships and assemble task forces for exploration and defense.</p></div></div>
+  <div class="cards">
+    <article class="card"><span class="tag">SCOUT</span><h3>Reconnaissance craft</h3><p>Fast survey vessel for charting nearby star systems.</p><strong>Strength 15 · Cost 60 alloys</strong><button class="btn" data-ship="scout">Construct scout</button></article>
+    <article class="card"><span class="tag">FRIGATE</span><h3>Defense frigate</h3><p>Multi-role combat vessel for patrol and escort duty.</p><strong>Strength 40 · Cost 130 alloys</strong><button class="btn" data-ship="frigate">Construct frigate</button></article>
+    <article class="card"><span class="tag">BATTLESHIP</span><h3>Capital battleship</h3><p>Heavy warship designed to dominate contested space.</p><strong>Strength 100 · Cost 300 alloys</strong><button class="btn" data-ship="battleship">Construct battleship</button></article>
+  </div>
+  <div class="panel" style="margin-top:15px"><div class="panel-head"><h2>Fleet registry</h2><span class="tag">HOME FLEET</span></div><div class="panel-body tablewrap"><table><thead><tr><th>Vessel class</th><th>Quantity</th><th>Combat strength</th><th>Status</th></tr></thead><tbody id="fleetTable"></tbody></table></div></div>
+</section>
+<section class="section" id="page-galaxy">
+  <div class="pagehead"><div><div class="eyebrow">Exploration command</div><h1>Galaxy Map</h1><p>Survey star systems and extend your empire's reach. Select an unclaimed system to dispatch an expedition.</p></div></div>
+  <div class="galaxy" id="galaxyMap">
+    <button class="system home" style="left:48%;top:48%" data-name="Terra Prime" title="Home system"></button>
+    <button class="system" style="left:19%;top:25%" data-name="P3X-774" data-system="P3X-774" title="Survey P3X-774"></button>
+    <button class="system" style="left:76%;top:22%" data-name="Abydos" data-system="Abydos" title="Survey Abydos"></button>
+    <button class="system" style="left:28%;top:76%" data-name="Langara" data-system="Langara" title="Survey Langara"></button>
+    <button class="system locked" style="left:82%;top:73%" data-name="Orilla" data-system="Orilla" title="Survey Orilla"></button>
+    <button class="system locked" style="left:57%;top:13%" data-name="Dakara" data-system="Dakara" title="Survey Dakara"></button>
+    <button class="system locked" style="left:9%;top:56%" data-name="Tollana" data-system="Tollana" title="Survey Tollana"></button>
+  </div>
+  <div class="notice">Map locations are fictionalized strategy-game destinations. Surveying a system costs 100 energy and 50 alloys.</div>
+  <div class="panel" style="margin-top:15px"><div class="panel-head"><h2>System intelligence</h2></div><div class="panel-body" id="systemInfo">Select a star system to review its status and launch an expedition.</div></div>
+</section>
+<section class="section" id="page-stargates">
+  <div class="pagehead"><div><div class="eyebrow">Ancient transportation network</div><h1>Stargate Network</h1><p>Operate the gate network to connect colonies and establish new strategic routes.</p></div></div>
+  <div class="panel"><div class="panel-body" style="text-align:center"><div class="gate-ring"></div><span class="tag">PRIMARY GATE · TERRA PRIME</span><h2 style="margin:10px 0 4px">Gate control interface</h2><p style="color:var(--muted);font-size:12px">Network integrity: <strong class="good">100%</strong> · Energy reserves: <strong id="gateEnergy">500</strong></p><button class="btn primary" id="gateDial">Dial selected address · 50 energy</button><p id="gateMessage" style="color:var(--muted);font-size:12px">Gate is in standby mode.</p></div></div>
+  <div class="cards" style="margin-top:14px"><article class="card"><span class="tag">CONNECTED</span><h3>Terra Prime</h3><p>Homeworld gate. Full control and stable connection.</p></article><article class="card"><span class="tag">AVAILABLE</span><h3>P3X-774</h3><p>Survey required before permanent route activation.</p></article><article class="card"><span class="tag">LOCKED</span><h3>Ancient network</h3><p>Research advanced gate technology to unlock long-range routing.</p></article></div>
+</section>
+<section class="section" id="page-intelligence">
+  <div class="pagehead"><div><div class="eyebrow">Strategic intelligence</div><h1>Intelligence</h1><p>Review reconnaissance reports, threat assessments and diplomatic signals.</p></div></div>
+  <div class="cards"><article class="card"><span class="tag">THREAT LEVEL · LOW</span><h3>Outer-rim activity</h3><p>Long-range sensors detect intermittent energy signatures beyond the frontier.</p><strong class="good">Monitoring</strong></article><article class="card"><span class="tag">ANALYSIS</span><h3>Ancient technology</h3><p>Research teams are analyzing recovered gate inscriptions and unknown alloys.</p><strong>Analysis pending</strong></article><article class="card"><span class="tag">DIPLOMACY</span><h3>Regional powers</h3><p>No formal diplomatic channels have been established with neighboring factions.</p><strong class="warn">Uncontacted</strong></article></div>
+</section>
+<section class="section" id="page-alliance">
+  <div class="pagehead"><div><div class="eyebrow">Diplomatic corps</div><h1>Alliance</h1><p>Build relationships and coordinate strategy with other galactic powers.</p></div></div>
+  <div class="panel"><div class="panel-head"><h2>Diplomatic status</h2><span class="tag">SOLO SIMULATION</span></div><div class="panel-body"><h3>Independent command</h3><p style="color:var(--muted)">This standalone Pages edition does not connect players to a shared alliance server. Alliance tools are represented as a strategy interface preview.</p><button class="btn" id="diplomacyBtn">Issue diplomatic broadcast</button><p id="diplomacyMessage" class="good"></p></div></div>
+</section>
+<section class="section" id="page-rankings">
+  <div class="pagehead"><div><div class="eyebrow">Galactic records</div><h1>Rankings</h1><p>Compare your empire's score against simulated regional powers.</p></div></div>
+  <div class="panel"><div class="panel-head"><h2>Empire standings</h2><span class="tag">SIMULATED DATA</span></div><div class="panel-body tablewrap"><table><thead><tr><th>Rank</th><th>Empire</th><th>Territory</th><th>Score</th><th>Status</th></tr></thead><tbody id="rankingTable"></tbody></table></div></div>
+</section>
+<footer>STARGATE WARS · COMMUNITY STRATEGY PROJECT · GITHUB PAGES EDITION · LOCAL BROWSER SAVE</footer>
 </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var KEY="stargate-wars-pages-save-v1";
+var initial={turn:1,cycle:1,minerals:650,alloys:420,energy:500,credits:900,intel:80,systems:["Terra Prime"],ships:{scout:2,frigate:2,battleship:0},research:{propulsion:0,weapons:0,industry:0,gate:0},mine:1,industry:1,power:1,troops:50,shield:1,log:[]};
+var state=load();
+var $=function(id){return document.getElementById(id);};
+function load(){try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved&&saved.ships&&saved.research)return Object.assign({},initial,saved);}catch(e){}return JSON.parse(JSON.stringify(initial));}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){notify("Browser storage is unavailable; progress may not persist.");}}
+function notify(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(function(){el.classList.remove("show");},2600);}
+function log(msg){state.log.unshift({turn:state.turn,text:msg});state.log=state.log.slice(0,7);renderLog();}
+function spend(field,amount){if(state[field]<amount){notify("Insufficient "+field+".");return false;}state[field]-=amount;return true;}
+function resources(){return [{k:"Minerals",v:state.minerals,r:"+"+(10+state.mine*4)+" / turn"},{k:"Alloys",v:state.alloys,r:"+"+(5+state.industry*2)+" / turn"},{k:"Energy",v:state.energy,r:"+"+(8+state.power*3)+" / turn"},{k:"Credits",v:state.credits,r:"+"+(15+state.industry*3)+" / turn"},{k:"Intelligence",v:state.intel,r:"+"+(2+state.research.industry)+" / turn"}];}
+function resourceMarkup(){return resources().map(function(r){return '<div class="resource"><div class="res-label">'+r.k+'</div><div class="res-value">'+r.v.toLocaleString()+'</div><div class="res-rate">'+r.r+'</div></div>';}).join("");}
+function renderResources(){$("resources").innerHTML=resourceMarkup();$("resourcesEconomy").innerHTML=resourceMarkup();$("gateEnergy").textContent=state.energy;}
+function renderStats(){var strength=state.ships.scout*15+state.ships.frigate*40+state.ships.battleship*100;$("systemsStat").textContent=state.systems.length;$("fleetStat").textContent=strength;$("researchStat").textContent=1+Object.keys(state.research).reduce(function(a,k){return a+state.research[k];},0);$("scoreStat").textContent=500+(state.systems.length-1)*250+strength*2+Object.keys(state.research).reduce(function(a,k){return a+state.research[k]*80;},0);$("turnLabel").textContent="TURN "+String(state.turn).padStart(2,"0")+" · CYCLE "+Math.ceil(state.turn/10);}
+function renderLog(){var logItems=state.log.length?state.log:[{turn:1,text:"Command systems online. Welcome, commander."}];$("activityLog").innerHTML=logItems.map(function(x){return '<div class="event"><b>TURN '+String(x.turn).padStart(2,"0")+'</b><span>'+escapeHtml(x.text)+'</span></div>';}).join("");}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function renderFleet(){$("fleetTable").innerHTML=[["Scout",state.ships.scout,15],["Frigate",state.ships.frigate,40],["Battleship",state.ships.battleship,100]].map(function(x){return "<tr><td><strong>"+x[0]+"</strong></td><td>"+x[1]+"</td><td>"+(x[1]*x[2])+"</td><td class='good'>Operational</td></tr>";}).join("");}
+function renderEconomy(){["mine","industry","power"].forEach(function(k){var level=state[k];$(k+"Level").textContent="Level "+level;$(k+"Progress").style.width=Math.min(100,level*13)+"%";});}
+function renderMilitary(){$("troopsCount").textContent=state.troops+" personnel";$("shieldLevel").textContent="Level "+state.shield;}
+var techs=[{id:"propulsion",name:"Advanced propulsion",desc:"Increase exploration range and fleet mobility.",cost:180,field:"energy"},{id:"weapons",name:"Plasma weapon systems",desc:"Improve fleet combat doctrine and ship effectiveness.",cost:220,field:"alloys"},{id:"industry",name:"Automated industry",desc:"Improve resource efficiency and industrial output.",cost:160,field:"minerals"},{id:"gate",name:"Gate network analysis",desc:"Decode ancient gate systems and unlock new routes.",cost:260,field:"energy"}];
+function renderResearch(){$("researchCards").innerHTML=techs.map(function(t){var level=state.research[t.id];return '<article class="card"><span class="tag">LEVEL '+level+'</span><h3>'+t.name+'</h3><p>'+t.desc+'</p><div class="progress"><i style="width:'+Math.min(100,level*20)+'%"></i></div><button class="btn" data-tech="'+t.id+'">Research · '+t.cost+' '+t.field+'</button></article>';}).join("");}
+function renderRankings(){var own=500+(state.systems.length-1)*250+(state.ships.scout*15+state.ships.frigate*40+state.ships.battleship*100)*2+Object.keys(state.research).reduce(function(a,k){return a+state.research[k]*80;},0);var rows=[["1","Tau'ri Expeditionary Command",state.systems.length,own,"Your empire"],["2","Asgard Collective",12,3200,"Neutral"],["3","Tok'ra Network",8,2450,"Neutral"],["4","Jaffa Free Nations",6,1800,"Neutral"],["5","Ori Dominion",15,1600,"Hostile"]];rows.sort(function(a,b){return b[3]-a[3];});$("rankingTable").innerHTML=rows.map(function(r,i){return "<tr><td>"+(i+1)+"</td><td><strong>"+r[1]+"</strong></td><td>"+r[2]+"</td><td>"+r[3].toLocaleString()+"</td><td>"+(r[4]==="Your empire"?"<span class='good'>Your empire</span>":r[4])+"</td></tr>";}).join("");}
+function render(){renderResources();renderStats();renderLog();renderFleet();renderEconomy();renderMilitary();renderResearch();renderRankings();document.querySelectorAll("[data-system]").forEach(function(el){var owned=state.systems.indexOf(el.dataset.system)>=0;el.classList.toggle("home",owned);el.classList.toggle("locked",!owned&&state.systems.length<2);});}
+function go(page){document.querySelectorAll(".section").forEach(function(s){s.classList.toggle("active",s.id==="page-"+page);});document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("active",b.dataset.page===page);});window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll(".nav button").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.page);});});
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.go);});});
+$("saveBtn").addEventListener("click",function(){persist();notify("Empire saved to this browser.");});
+$("nextTurnBtn").addEventListener("click",function(){state.turn++;state.minerals+=10+state.mine*4;state.alloys+=5+state.industry*2;state.energy+=8+state.power*3;state.credits+=15+state.industry*3;state.intel+=2+state.research.industry;log("Turn "+state.turn+" completed. Production has been credited.");persist();render();notify("Turn advanced. Production collected.");});
+$("collectBtn").addEventListener("click",function(){state.minerals+=10+state.mine*4;state.alloys+=5+state.industry*2;state.energy+=8+state.power*3;state.credits+=15+state.industry*3;log("Manual production collection completed.");persist();render();notify("Production collected.");});
+[["upgradeMine","minerals",120,"mine"],["upgradeIndustry","minerals",150,"industry"],["upgradePower","minerals",100,"power"]].forEach(function(x){$(x[0]).addEventListener("click",function(){if(spend(x[1],x[2])){state[x[3]]++;log(x[3]+" infrastructure upgraded to level "+state[x[3]]+".");persist();render();}});});
+$("recruitTroops").addEventListener("click",function(){if(spend("alloys",80)){state.troops+=25;log("25 expeditionary personnel recruited.");persist();render();}});
+$("upgradeShield").addEventListener("click",function(){if(spend("alloys",140)){state.shield++;log("Planetary shield grid upgraded.");persist();render();}});
+document.querySelectorAll("[data-ship]").forEach(function(b){b.addEventListener("click",function(){var type=b.dataset.ship,cost={scout:60,frigate:130,battleship:300}[type];if(spend("alloys",cost)){state.ships[type]++;log("New "+type+" vessel commissioned.");persist();render();notify("Ship added to fleet registry.");}});});
+$("researchCards").addEventListener("click",function(e){var b=e.target.closest("[data-tech]");if(!b)return;var t=techs.find(function(x){return x.id===b.dataset.tech;});if(spend(t.field,t.cost)){state.research[t.id]++;log("Research advanced: "+t.name+" level "+state.research[t.id]+".");persist();render();}});
+$("galaxyMap").addEventListener("click",function(e){var b=e.target.closest("[data-system]");if(!b)return;var name=b.dataset.system,owned=state.systems.indexOf(name)>=0;$("systemInfo").innerHTML="<strong>"+escapeHtml(name)+"</strong><p style='color:var(--muted)'>"+(owned?"This system is under your control.":"Unclaimed system. Launch an expedition to establish control.")+"</p>"+(owned?"<span class='good'>CONTROLLED</span>":'<button class="btn primary" id="surveySystem">Launch expedition · 100 energy + 50 alloys</button>');var launch=$("surveySystem");if(launch)launch.addEventListener("click",function(){if(!spend("energy",100)||!spend("alloys",50)){renderResources();return;}state.systems.push(name);log("Expedition successful. "+name+" has joined your empire.");persist();render();$("systemInfo").innerHTML="<strong>"+escapeHtml(name)+"</strong><p class='good'>System secured. Stargate survey teams deployed.</p>";notify(name+" secured.");});});
+$("gateDial").addEventListener("click",function(){if(state.energy<50){notify("Insufficient energy to dial the gate.");return;}state.energy-=50;$("gateMessage").textContent="Gate connection established. Transit window stable.";log("Stargate activated for a local transit simulation.");persist();render();});
+$("diplomacyBtn").addEventListener("click",function(){$("diplomacyMessage").textContent="Diplomatic broadcast transmitted to known regional powers.";log("Diplomatic broadcast transmitted.");persist();});
+render();
+})();
+</script>
 </body>
 </html>
