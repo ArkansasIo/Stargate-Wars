@@ -17,6 +17,12 @@ The static edition includes a responsive galactic command interface and a local 
 - Stargate network interface
 - Intelligence, alliance preview and simulated rankings
 - Local browser save/load using localStorage
+- Planetary colonies, population and loyalty management
+- Faction directory and local diplomacy interface
+- Mission control and completion tracking
+- Expanded shipyard and fleet registry
+- Recovered artifact inventory and galactic event log
+- Modular expansion assets in `docs/js/` and `docs/css/`
 
 This is a single-browser simulation. It does not provide shared multiplayer, server accounts, PHP execution or SQL persistence. The original PHP/SQL game requires a PHP-capable web host and database.
 
