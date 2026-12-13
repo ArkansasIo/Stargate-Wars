@@ -44,7 +44,7 @@
   }
   function addNav(id,label,icon){
     const nav=document.querySelector(".nav");const b=document.createElement("button");b.dataset.page=id;b.innerHTML='<span class="nav-icon">'+icon+'</span>'+label;
-    b.addEventListener("click",()=>window.StargateWarsUI.go(id));nav.appendChild(b);
+    b.addEventListener("click",()=>{document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id==="page-"+id));document.querySelectorAll(".nav button").forEach(n=>n.classList.toggle("active",n===b));window.scrollTo({top:0,behavior:"smooth"});});nav.appendChild(b);
   }
   function cards(items){return '<div class="expansion-grid">'+items.map(x=>'<article class="expansion-card">'+x+'</article>').join("")+'</div>';}
   function renderPlanets(){
